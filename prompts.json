@@ -1,0 +1,14 @@
+[
+  {
+    "id": "daily-01",
+    "category": "daily_use",
+    "input": "A train was scheduled to arrive at 14:35. It is delayed by 48 minutes. What is its new arrival time? Reply only with the 24-hour time in HH:MM format.",
+    "expected": "15:23"
+  },
+  {
+    "id": "review-01",
+    "category": "javascript_review",
+    "input": "A JavaScript membership check should return true for any name in the array and false otherwise. With names = [\"Amy\", \"Bo\"], the check returns names.indexOf(target) > 0. Which target gives the wrong result: Amy, Bo, or Cal? Reply with just the name, matching its capitalization.",
+    "expected": "Amy"
+  }
+]
