@@ -12,6 +12,7 @@ async function getModels() {
 
         for (let i = 0; i < result.data.length; i++) {
             let currentIndex = result.data[i].id;
+            if (currentIndex === 'text-embedding-nomic-embed-text-v1.5') continue;
             console.log(currentIndex);
         }
         // console.log(result);
