@@ -1,5 +1,6 @@
 async function getModels() {
-    const url = "http://localhost:1235/api/v1/models"
+    const url = "http://localhost:1235/v1/models"
+    // console.log(url);
     // code that might generate error
     try {
         const response = await fetch(url);
@@ -8,11 +9,19 @@ async function getModels() {
         }
 
         const result = await response.json();
+
+        for (let i = 0; i < result.data.length; i++) {
+            let currentIndex = result.data[i].id;
+            console.log(currentIndex);
+        }
+        // console.log(result);
         return result;
         // catch handles errors from `try` block
     } catch (error) {
+        console.log('error statement incoming');
         console.error(error);
     }
+
 } 
 
 getModels();
