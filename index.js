@@ -1,7 +1,7 @@
 async function getModels() {
     const url = "http://localhost:1235/api/v1/models";
-    // console.log(url);
-    // code that might generate error
+
+    const availableModels = [];
     try {
         const response = await fetch(url);
         if (response.ok === false) {
@@ -13,12 +13,13 @@ async function getModels() {
         for (let i = 0; i < result.models.length; i++) {
             let currentModel = result.models[i];
             if (currentModel.type !== "llm") continue;
-            console.log(currentModel.key);
+            availableModels.push(currentModel);
+            // console.log(currentModel.key);
         }
-        return result;
+        console.log(availableModels);
+        return availableModels;
         // catch handles errors from `try` block
     } catch (error) {
-        console.log('error statement incoming');
         console.error(error);
     }
 
