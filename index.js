@@ -1,5 +1,5 @@
 async function getModels() {
-    const url = "http://localhost:1235/v1/models"
+    const url = "http://localhost:1235/api/v1/models";
     // console.log(url);
     // code that might generate error
     try {
@@ -10,12 +10,11 @@ async function getModels() {
 
         const result = await response.json();
 
-        for (let i = 0; i < result.data.length; i++) {
-            let currentIndex = result.data[i].id;
-            if (currentIndex === 'text-embedding-nomic-embed-text-v1.5') continue;
-            console.log(currentIndex);
+        for (let i = 0; i < result.models.length; i++) {
+            let currentModel = result.models[i];
+            if (currentModel.type !== "llm") continue;
+            console.log(currentModel.key);
         }
-        // console.log(result);
         return result;
         // catch handles errors from `try` block
     } catch (error) {
