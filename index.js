@@ -43,6 +43,10 @@ async function sendPrompt(modelKey, prompt) {
         }
 
         const result = await response.json();
+
+        for (let i = 0; i < result.output.length; i++) {
+            if (result.output[i].type !== message) continue;
+        }
         console.log(result);
         return result;
 
